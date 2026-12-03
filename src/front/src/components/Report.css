@@ -1,0 +1,30 @@
+/* Relatorio de analise: cabecalho com anel de nota + 3 listas */
+
+.rep-head {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; margin-bottom: 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px 28px; box-shadow: var(--shadow);
+}
+.rep-verdict { display: grid; gap: 8px; }
+.rep-verdict h2 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); max-width: 28ch; }
+.rep-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+.rep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.rep-list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow); }
+.rep-list h3 { display: flex; align-items: center; gap: 10px; font-size: 1.0625rem; margin-bottom: 16px; }
+.rep-ico { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-text); }
+.rep-list.good .rep-ico { background: var(--good-soft); color: var(--good); }
+.rep-list.bad .rep-ico { background: var(--bad-soft); color: var(--bad); }
+.rep-list.todo .rep-ico { background: var(--warn-soft); color: var(--warn); }
+.rep-list ul { list-style: none; display: grid; gap: 10px; }
+.rep-list li { line-height: 1.5; padding-left: 14px; position: relative; font-size: .9688rem; }
+.rep-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+.rep-list.good li::before { background: var(--good); }
+.rep-list.bad li::before { background: var(--bad); }
+.rep-list.todo li::before { background: var(--warn); }
+
+@media (max-width: 900px) {
+  .rep-head { grid-template-columns: 1fr; gap: 16px; justify-items: start; }
+  .rep-actions { justify-content: flex-start; }
+  .rep-grid { grid-template-columns: 1fr; }
+}
+@media print { .rep-grid { grid-template-columns: 1fr; } .rep-head, .rep-list { box-shadow: none; } }

@@ -1,0 +1,24 @@
+/* Envio do curriculo: area de arrastar e tela de carregamento */
+
+.dash-cta { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+
+.dropzone {
+  background: var(--surface); border: 2px dashed var(--line-strong); border-radius: 24px;
+  min-height: 340px; padding: clamp(24px, 4vw, 56px); box-shadow: var(--shadow);
+  display: grid; align-content: center; justify-items: center; text-align: center; gap: 14px;
+  transition: background-color .2s, border-color .2s, transform .2s var(--ease);
+}
+.dropzone:hover { border-color: var(--accent); }
+.dropzone.dragging { background: var(--accent-soft); border-color: var(--accent); transform: scale(1.01); }
+.drop-ico { width: 64px; height: 64px; border-radius: 18px; }
+.drop-file { font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem); font-weight: 800; letter-spacing: -0.03em; overflow-wrap: anywhere; max-width: 28ch; }
+.drop-hint { font-size: .9375rem; }
+.drop-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+
+.scanning { max-width: 560px; margin: 0 auto; padding: clamp(72px, 14vw, 160px) var(--gutter); min-height: 50vh; display: grid; justify-items: center; align-content: start; text-align: center; gap: 14px; color: var(--accent-text); }
+.scanning h1 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); color: var(--ink); }
+.scanning p { color: var(--muted); }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.result { padding-top: clamp(16px, 3vw, 40px); }

@@ -1,0 +1,25 @@
+/* Progresso: numeros-resumo, grafico e lista de envios */
+
+.figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.figure {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow);
+  padding: 22px; display: grid; gap: 4px; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px;
+}
+.figure .icon-chip { grid-row: 1 / 3; width: 52px; height: 52px; border-radius: 14px; }
+.figure strong { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+.figure > span:last-child { font-weight: 600; color: var(--muted); font-size: .9375rem; }
+
+.chart-box { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 24px 16px 8px; }
+
+.history { margin-top: clamp(32px, 5vw, 56px); max-width: 760px; }
+.history h2 { font-size: 1.375rem; margin-bottom: 16px; }
+.history ul { list-style: none; display: grid; gap: 8px; }
+.history li { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; padding: 14px 18px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.history .file-name { font-weight: 600; overflow-wrap: anywhere; }
+.history small { color: var(--muted); font-size: .875rem; }
+.history strong { min-width: 48px; text-align: center; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-size: .9375rem; }
+
+.empty { display: grid; gap: 14px; justify-items: start; max-width: 520px; }
+.empty h2 { font-size: 1.75rem; }
+
+@media (max-width: 700px) { .figures { grid-template-columns: 1fr; } }

@@ -1,0 +1,36 @@
+# Só o banco (para rodar o resto com npm run dev): docker compose up -d mongo
+# Sobe tudo: docker compose up --build
+# Precisa de um arquivo .env na raiz com JWT_SECRET e GEMINI_API_KEY (veja .env.example)
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: ./src/backend
+    depends_on:
+      - mongo
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/talentscan
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?defina GEMINI_API_KEY no .env}
+      CORS_ORIGIN: http://localhost:8080
+      PORT: 3000
+    ports:
+      - "3000:3000"
+
+  front:
+    build:
+      context: ./src/front
+      args:
+        VITE_API_URL: http://localhost:3000
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  mongo-data:

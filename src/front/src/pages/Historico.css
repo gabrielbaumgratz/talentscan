@@ -1,0 +1,29 @@
+/* Historico: linhas expansivel com a nota em selo */
+
+.hist-filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; max-width: 720px; margin-bottom: 24px; }
+.hist-list { list-style: none; display: grid; gap: 12px; margin-bottom: 24px; }
+.hist-list > li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden; }
+.hist-list > li.open { border-color: var(--accent); }
+.hist-row {
+  width: 100%; display: grid; grid-template-columns: auto 1fr auto auto auto; gap: 16px; align-items: center;
+  text-align: left; font: inherit; color: var(--ink); background: transparent;
+  border: 0; padding: 16px 20px; cursor: pointer; transition: background-color .15s;
+}
+.hist-row:hover { background: var(--accent-soft); }
+.hist-name { font-weight: 700; overflow-wrap: anywhere; }
+.hist-date { color: var(--muted); font-size: .875rem; display: inline-flex; align-items: center; gap: 6px; }
+.hist-score { min-width: 56px; text-align: center; padding: 6px 12px; border-radius: 999px; font-size: 1rem; font-weight: 800; background: var(--accent-soft); color: var(--accent-text); }
+.hist-score.alta { background: var(--good-soft); color: var(--good); }
+.hist-score.baixa { background: var(--bad-soft); color: var(--bad); }
+.hist-chev { color: var(--muted); transition: transform .2s; }
+.open .hist-chev { transform: rotate(180deg); }
+.hist-report { padding: 0 16px 16px; }
+.hist-none { padding: 20px 24px; }
+.hist-empty { display: grid; gap: 14px; justify-items: start; max-width: 520px; }
+.hist-empty h2 { font-size: 1.75rem; }
+
+@media (max-width: 700px) {
+  .hist-filters { grid-template-columns: 1fr; }
+  .hist-row { grid-template-columns: auto 1fr auto auto; }
+  .hist-date { grid-column: 2; grid-row: 2; }
+}

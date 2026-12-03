@@ -1,0 +1,14 @@
+{
+  "name": "talentscan",
+  "private": true,
+  "description": "TalentScan: analise de curriculos com IA",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "dev": "concurrently -k -n api,web -c magenta,yellow \"npm --prefix src/backend run dev\" \"npm --prefix src/front run dev\"",
+    "doctor": "npm --prefix src/backend run doctor",
+    "test": "npm --prefix src/backend test && npm --prefix src/front test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

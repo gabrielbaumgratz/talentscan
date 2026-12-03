@@ -1,0 +1,41 @@
+/* Barra do topo: fixa, translucida, com link ativo destacado */
+
+.navbar-wrap {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.navbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 12px var(--gutter);
+  max-width: 1200px; margin: 0 auto; width: 100%;
+}
+.logo { display: inline-flex; text-decoration: none; color: var(--ink); }
+.logo-lockup { display: inline-flex; align-items: center; gap: 10px; }
+.logo-word { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.04em; }
+.logo-word b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; }
+
+.nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.nav-links a, .nav-links button {
+  display: inline-flex; align-items: center; gap: 7px;
+  font: inherit; font-weight: 600; font-size: 0.9rem; color: var(--muted);
+  text-decoration: none; background: none; border: 0; cursor: pointer;
+  padding: 9px 12px; border-radius: 10px; transition: color .2s, background-color .2s;
+}
+.nav-links a:hover, .nav-links button:hover { color: var(--ink); background: var(--surface-2); }
+.nav-links a.active { color: var(--accent-text); background: var(--accent-soft); }
+.nav-links .theme-btn, .nav-links .nav-out { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; }
+.nav-links .nav-cta {
+  margin-left: 8px; padding: 9px 16px; color: var(--on-accent); background: var(--accent);
+}
+.nav-links .nav-cta:hover { color: var(--on-accent); background: var(--accent-hover); }
+
+@media (max-width: 900px) {
+  .nav-links a svg { display: none; }
+}
+@media (max-width: 760px) {
+  .navbar { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .nav-links { justify-content: flex-start; margin-left: -12px; }
+}
