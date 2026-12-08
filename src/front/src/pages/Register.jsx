@@ -1,12 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
-import Navbar from "../components/Navbar";
+import AuthLayout from "../components/AuthLayout";
 import { registerUser } from "../services/authService";
-import { alertTheme } from "../lib";
+import { alertTheme, saveSession } from "../lib";
 import Swal from "sweetalert2";
-import { Words } from "../components/ui";
-import "./Auth.css";
 
 // Cadastro. Repete as regras de senha do servidor (6+ caracteres e 1 numero) para avisar antes.
 function Register() {
@@ -36,14 +34,14 @@ function Register() {
 
     try {
       setLoading(true);
-      await registerUser({
+      const data = await registerUser({
         name: formData.name,
         email: formData.email,
         password: formData.password
       });
 
-      await Swal.fire(alertTheme({ icon: "success", title: "Conta criada", text: "Agora é só entrar." }));
-      navigate("/login");
+      saveSession(data.user, data.token);
+      navigate("/dashboard");
     } catch (err) {
       Swal.fire(alertTheme({ icon: "error", title: "Não deu pra cadastrar", text: err.message }));
     } finally {
@@ -52,15 +50,7 @@ function Register() {
   };
 
   return (
-    <>
-      <Navbar />
-
-      <main className="auth">
-        <div className="auth-title">
-          <Words text="Criar conta" />
-          <p>Guarde suas análises e acompanhe a nota subir.</p>
-        </div>
-
+    <AuthLayout titulo="Criar conta" texto="Grátis. Suas análises ficam guardadas.">
         <form onSubmit={handleSubmit} className="auth-form">
           <div className="field">
             <label htmlFor="name">Nome</label>
@@ -74,6 +64,7 @@ function Register() {
               value={formData.email} onChange={handleChange} />
           </div>
 
+          <div className="auth-two">
           <div className="field pw">
             <label htmlFor="password">Senha</label>
             <input id="password" type={showPassword ? "text" : "password"} name="password"
@@ -84,9 +75,6 @@ function Register() {
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           </div>
-          <p id="pw-rule" className="muted" style={{ fontSize: "0.875rem", marginTop: -8 }}>
-            Mínimo de 6 caracteres e 1 número.
-          </p>
 
           <div className="field">
             <label htmlFor="confirmPassword">Confirmar senha</label>
@@ -94,6 +82,8 @@ function Register() {
               autoComplete="new-password" required
               value={formData.confirmPassword} onChange={handleChange} />
           </div>
+          </div>
+          <p id="pw-rule" className="auth-rule">Mínimo de 6 caracteres e 1 número.</p>
 
           <button type="submit" className="btn" disabled={loading}>
             {loading ? "Criando…" : "Criar conta"}
@@ -103,9 +93,7 @@ function Register() {
             Já tem conta? <Link to="/login">Entrar</Link>
           </p>
         </form>
-      </main>
-
-    </>
+    </AuthLayout>
   );
 }
 

@@ -30,19 +30,17 @@
   --bad-soft: #ffd9e1;
   --shadow: 0 1px 2px rgba(27, 16, 32, 0.07), 0 8px 24px -8px rgba(194, 51, 15, 0.18);
   --shadow-lg: 0 24px 60px -20px rgba(194, 51, 15, 0.4);
-  --glow-a: rgba(255, 91, 46, 0.18);
-  --glow-b: rgba(198, 244, 50, 0.3);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #130a14;
-  --surface: #1f1220;
-  --surface-2: #2c1a2d;
-  --ink: #fff1e0;
-  --muted: #c2a9b6;
-  --line: rgba(255, 200, 225, 0.14);
-  --line-strong: rgba(255, 200, 225, 0.3);
+  --bg: #17100b;
+  --surface: #231911;
+  --surface-2: #33251a;
+  --ink: #f8eee2;
+  --muted: #c4ae9a;
+  --line: rgba(255, 219, 185, 0.13);
+  --line-strong: rgba(255, 219, 185, 0.28);
   --accent: #ff6a3d;
   --accent-hover: #ff875f;
   --on-accent: #1b1020;
@@ -62,8 +60,6 @@
   --bad-soft: rgba(255, 107, 139, 0.13);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -8px rgba(0, 0, 0, 0.55);
   --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
-  --glow-a: rgba(255, 45, 135, 0.16);
-  --glow-b: rgba(255, 106, 61, 0.12);
 }
 
 :root {
@@ -85,10 +81,6 @@ body {
   font-size: var(--step-body);
   line-height: 1.6;
   background-color: var(--bg);
-  background-image:
-    radial-gradient(900px 480px at 85% -10%, var(--glow-a), transparent 70%),
-    radial-gradient(700px 420px at -5% 20%, var(--glow-b), transparent 70%);
-  background-repeat: no-repeat;
   color: var(--ink);
   min-height: 100vh;
   overflow-x: hidden;
@@ -173,9 +165,9 @@ button, a, select, input { touch-action: manipulation; }
   background: var(--accent-soft); color: var(--accent-text); font-size: .8125rem; font-weight: 700;
 }
 
-.page-title { padding: clamp(28px, 4vw, 48px) var(--gutter) clamp(16px, 2.5vw, 24px); max-width: 1200px; margin: 0 auto; width: 100%; }
-.page-title h1 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.25rem); max-width: 20ch; }
-.page-title p { margin-top: 10px; font-size: var(--step-lead); line-height: 1.5; max-width: 52ch; color: var(--muted); }
+.page-title { padding: clamp(20px, 2.5vw, 32px) var(--gutter) clamp(16px, 2.5vw, 24px); max-width: 1200px; margin: 0 auto; width: 100%; }
+.page-title h1 { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.25rem); max-width: 20ch; }
+.page-title p { margin-top: 6px; font-size: var(--step-body); line-height: 1.5; max-width: 52ch; color: var(--muted); }
 .page-body { padding: 0 var(--gutter) clamp(56px, 7vw, 96px); max-width: 1200px; margin: 0 auto; width: 100%; }
 
 .bar { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
@@ -205,3 +197,21 @@ button, a, select, input { touch-action: manipulation; }
 .sr-num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1; }
 .sr-num strong { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.05em; }
 .sr-num > span { font-size: .8125rem; font-weight: 600; color: var(--muted); margin-top: 4px; }
+
+/* ---------- ultimas analises ---------- */
+.recentes h2 { font-size: 1.125rem; margin-bottom: 14px; }
+.recentes ul { list-style: none; margin-bottom: 14px; }
+.recentes li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.recentes li:last-child { border-bottom: 0; }
+.recentes li > span { font-weight: 600; overflow-wrap: anywhere; line-height: 1.35; }
+.recentes small { display: block; font-weight: 500; color: var(--muted); }
+.recentes strong { font-size: 1.5rem; font-weight: 800; }
+.recentes a { font-weight: 700; font-size: .9375rem; }
+
+/* ---------- rodape ---------- */
+.rodape {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px;
+  width: 100%; max-width: 1200px; margin: 0 auto; padding: 20px var(--gutter) 24px;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem;
+}
+.rodape a { font-weight: 700; }

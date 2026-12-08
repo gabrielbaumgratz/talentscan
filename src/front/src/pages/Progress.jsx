@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Trophy, Gauge, FileStack, ScanSearch, LogIn } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import Navbar from "../components/Navbar";
 import { Counter, Words } from "../components/ui";
@@ -69,7 +68,7 @@ function Progress() {
             <div className="panel empty">
               <h2>Nada por aqui ainda</h2>
               <p>Cada currículo analisado vira um ponto neste gráfico.</p>
-              <Link to="/dashboard" className="btn btn-accent"><ScanSearch size={18} aria-hidden="true" />Analisar um currículo</Link>
+              <Link to="/dashboard" className="btn btn-accent">Analisar um currículo</Link>
             </div>
           )}
 
@@ -77,17 +76,14 @@ function Progress() {
             <>
               <div className="figures">
                 <div className="figure">
-                  <span className="icon-chip good"><Trophy size={24} aria-hidden="true" /></span>
                   <strong><Counter to={melhor} /></strong>
                   <span>melhor nota</span>
                 </div>
                 <div className="figure">
-                  <span className="icon-chip"><Gauge size={24} aria-hidden="true" /></span>
                   <strong><Counter to={Math.round(media)} /></strong>
                   <span>média</span>
                 </div>
                 <div className="figure">
-                  <span className="icon-chip mint"><FileStack size={24} aria-hidden="true" /></span>
                   <strong><Counter to={total} /></strong>
                   <span>{total === 1 ? "análise" : "análises"}</span>
                 </div>

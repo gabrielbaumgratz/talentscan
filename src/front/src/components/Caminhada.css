@@ -1,0 +1,26 @@
+/* Rua em loop: a cidade corre para tras e o bichinho anda no lugar */
+
+.caminhada { width: min(560px, 100%); height: auto; margin-top: 20px; overflow: hidden; }
+.caminhada .predio { fill: var(--surface-2); }
+.caminhada .janela { fill: var(--surface); }
+.caminhada .poste, .caminhada .chao, .caminhada .faixa-rua, .caminhada .perna, .caminhada .braco, .caminhada .boca, .caminhada .linhas { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.caminhada .poste, .caminhada .chao { stroke: var(--line-strong); stroke-width: 3; }
+.caminhada .luz { fill: var(--lime); }
+.caminhada .faixa-rua { stroke: var(--line-strong); stroke-width: 4; stroke-dasharray: 22 18; animation: rua .45s linear infinite; }
+.caminhada .cidade { animation: cidade 12s linear infinite; }
+.caminhada .sombra { fill: var(--line); }
+.caminhada .pele { fill: var(--accent); }
+.caminhada .perna { stroke: var(--ink); stroke-width: 6; transform-box: fill-box; transform-origin: 0 0; animation: passo .7s ease-in-out infinite alternate; }
+.caminhada .perna.outra { animation-direction: alternate-reverse; }
+.caminhada .braco { stroke: var(--ink); stroke-width: 5; }
+.caminhada .boca { stroke: #1b1020; stroke-width: 2.5; }
+.caminhada .folha-cv { fill: #fffdf8; stroke: #1b1020; stroke-width: 2; }
+.caminhada .linhas { stroke: #ff5b2e; stroke-width: 2.5; }
+.caminhada .corpo { animation: ginga .35s ease-in-out infinite alternate; }
+
+@keyframes cidade { to { transform: translateX(-560px); } }
+@keyframes rua { to { stroke-dashoffset: 40; } }
+@keyframes passo { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }
+@keyframes ginga { to { transform: translateY(-4px); } }
+
+@media (prefers-reduced-motion: reduce) { .caminhada * { animation: none !important; } }

@@ -1,10 +1,10 @@
-/* Perfil: dados da conta e acoes */
+/* Perfil: dados da conta ao lado das ultimas analises */
 
-.profile-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 16px; align-items: start; }
-.profile-grid h2 { font-size: 1.25rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
-.profile-grid dl { display: grid; gap: 14px; margin-bottom: 28px; }
-.profile-grid dl > div { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--bg); border-radius: var(--radius); }
-.profile-grid dt { font-size: .8125rem; font-weight: 600; color: var(--muted); }
+.profile-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: start; }
+.profile-grid h2 { font-size: 1.125rem; margin-bottom: 14px; }
+.profile-grid dl { margin-bottom: 20px; }
+.profile-grid dl > div { display: grid; grid-template-columns: 8rem 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.profile-grid dt { color: var(--muted); }
 .profile-grid dd { font-weight: 700; overflow-wrap: anywhere; }
-.profile-actions { display: grid; gap: 10px; }
+.profile-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 @media (max-width: 800px) { .profile-grid { grid-template-columns: 1fr; } }

@@ -1,12 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
-import Navbar from "../components/Navbar";
+import AuthLayout from "../components/AuthLayout";
 import { loginUser } from "../services/authService";
 import { alertTheme, saveSession } from "../lib";
 import Swal from "sweetalert2";
-import { Words } from "../components/ui";
-import "./Auth.css";
 
 // Tela de login. Em caso de sucesso guarda usuario e token e vai para o dashboard.
 function Login() {
@@ -35,15 +33,7 @@ function Login() {
   };
 
   return (
-    <>
-      <Navbar />
-
-      <main className="auth">
-        <div className="auth-title">
-          <Words text="Entrar" />
-          <p>Volte para o seu histórico de análises.</p>
-        </div>
-
+    <AuthLayout titulo="Entrar" texto="Volte para o seu histórico de análises.">
         <form onSubmit={handleSubmit} className="auth-form">
           <div className="field">
             <label htmlFor="email">Email</label>
@@ -70,9 +60,7 @@ function Login() {
             Ainda não tem conta? <Link to="/register">Criar conta</Link>
           </p>
         </form>
-      </main>
-
-    </>
+    </AuthLayout>
   );
 }
 
