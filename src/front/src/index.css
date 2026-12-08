@@ -207,3 +207,11 @@ button, a, select, input { touch-action: manipulation; }
 .recentes small { display: block; font-weight: 500; color: var(--muted); }
 .recentes strong { font-size: 1.5rem; font-weight: 800; }
 .recentes a { font-weight: 700; font-size: .9375rem; }
+
+/* ---------- rodape ---------- */
+.rodape {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px;
+  width: 100%; max-width: 1200px; margin: 0 auto; padding: 20px var(--gutter) 24px;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem;
+}
+.rodape a { font-weight: 700; }
