@@ -8,9 +8,9 @@ import "./Report.css";
 
 // Frase curta de acordo com a nota
 const veredito = (nota) =>
-  nota >= 75 ? "Competitivo. Faltam ajustes finos."
-  : nota >= 50 ? "Boa base, com trechos a cortar."
-  : "Precisa de revisão antes de enviar.";
+  nota >= 75 ? "Competitivo, faltam só ajustes finos"
+  : nota >= 50 ? "Boa base, com trechos a cortar"
+  : "Precisa de revisão antes de enviar";
 
 // Bloco de lista do relatorio (pontos fortes, fracos ou sugestoes)
 const Lista = ({ titulo, itens, vazio, className, icon: Icon, i = 0 }) => (

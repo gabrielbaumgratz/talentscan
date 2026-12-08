@@ -32,7 +32,7 @@ function Home() {
       <main className="home">
         <section className="hero">
           <Motion.h1 {...entra(0)}>
-            Descubra o que o <span className="grad-text">recrutador vê</span> no seu currículo.
+            Descubra o que o <span className="grad-text">recrutador vê</span> no seu currículo
           </Motion.h1>
           <Motion.p className="hero-lead" {...entra(0.1)}>
             Envie um PDF ou DOCX e receba a nota, os pontos fortes e o que corrigir.
