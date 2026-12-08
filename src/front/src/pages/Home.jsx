@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion as Motion } from "framer-motion";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 import Report from "../components/Report";
 import { ease } from "../components/ui";
 import { getUser } from "../lib";
@@ -138,6 +139,8 @@ function Home() {
           </Link>
         </section>
       </main>
+
+      <Footer />
     </>
   );
 }

@@ -1,9 +1,10 @@
 import { useState, useRef } from "react";
-import { UploadCloud, FileText, Loader2 } from "lucide-react";
+import { UploadCloud, FileText } from "lucide-react";
 import Swal from "sweetalert2";
 import Navbar from "../components/Navbar";
 import Report from "../components/Report";
 import Recentes from "../components/Recentes";
+import Caminhada from "../components/Caminhada";
 import { apiFetch, readJson } from "../services/http";
 import { alertTheme } from "../lib";
 import { Words } from "../components/ui";
@@ -120,9 +121,9 @@ function Dashboard() {
 
         {loading && (
           <section className="scanning" aria-live="polite">
-            <Loader2 size={36} className="spin" aria-hidden="true" />
             <h1>Analisando seu currículo…</h1>
             <p className="muted">Leva alguns segundos.</p>
+            <Caminhada />
           </section>
         )}
 

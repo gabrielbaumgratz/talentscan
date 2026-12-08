@@ -9,7 +9,6 @@ import ClassificacaoCompatibilidade from "../pages/ClassificacaoCompatibilidade"
 import Profile from "../pages/Profile";
 import Historico from "../pages/Historico";
 import CriadorCurriculo from "../pages/CriadorCurriculo";
-import Footer from "../components/Footer";
 
 // páginas que dependem da conta mandam para o login em vez de mostrar uma tela vazia
 // sessão antiga (só o usuário salvo, sem token) também cai aqui
@@ -30,7 +29,6 @@ function AppRoutes() {
         <Route path="/historico" element={<Privada><Historico /></Privada>} />
         <Route path="/criador-cv" element={<Privada><CriadorCurriculo /></Privada>} />
       </Routes>
-      <Footer />
     </Router>
   );
 }

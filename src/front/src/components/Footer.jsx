@@ -1,4 +1,5 @@
-// Rodape de todas as telas. O ano vem do relogio, entao vira sozinho.
+// Rodape da pagina inicial. Nas telas de trabalho e de login ele so atrapalha.
+// O ano vem do relogio, entao vira sozinho.
 function Footer() {
   return (
     <footer className="rodape no-print">
