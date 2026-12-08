@@ -6,6 +6,16 @@ Análise de currículo com IA. Você envia um PDF ou DOCX e recebe uma nota de 0
   <img src="assets/screenshots/01-home.png" alt="Página inicial do TalentScan" width="100%">
 </p>
 
+## Telas
+
+| Análise | Progresso |
+| :---: | :---: |
+| ![Nota 83 com o que funciona, o que pesa contra e como corrigir](assets/screenshots/02-analise.png) | ![Gráfico da nota ao longo dos envios](assets/screenshots/03-progresso.png) |
+| **Compatibilidade com a vaga** | **Criador de currículo** |
+| ![Compatibilidade de 78% entre currículo e vaga](assets/screenshots/04-compatibilidade.png) | ![Formulário ao lado do documento sendo montado](assets/screenshots/05-criador.png) |
+
+Os dados nas imagens são fictícios.
+
 ## O que dá pra fazer
 
 - **Analisar currículo**: nota, pontos fortes, pontos fracos e sugestões
@@ -148,7 +158,7 @@ npm test
 ## Estrutura
 
 ```
-assets/screenshots/   print da tela inicial usado neste README
+assets/screenshots/   prints usados neste README
 src/
   backend/   API (rotas, controllers, modelos, serviços de IA e testes)
   front/     interface React
