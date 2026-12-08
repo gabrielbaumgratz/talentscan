@@ -131,8 +131,11 @@ router.post("/compatibilidade/analisar", async (req, res) => {
     return res.status(400).json({ erro: "Informe uma vaga gerada ou uma vaga personalizada" });
   }
 
+  // o texto original vai junto: sem ele a IA so ve o resumo e acusa como "ausente" o que esta no curriculo
+  const analise = await Analise.findOne({ _id: classificacao.curriculoId, userId });
+
   const compatibilidadeIA = normalizarCompatibilidade(
-    await ia.analisarCompatibilidade(classificacao.toObject(), dadosVaga)
+    await ia.analisarCompatibilidade(classificacao.toObject(), dadosVaga, analise?.texto)
   );
 
   const compatibilidade = await CompatibilidadeVaga.create({

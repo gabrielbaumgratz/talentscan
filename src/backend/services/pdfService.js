@@ -12,7 +12,8 @@ async function extrairTexto(caminho) {
 
   try {
     if (ext === ".pdf") {
-      texto = (await pdfParse(buffer)).text;
+      // copia: no Node 24 o Buffer pode vir de um bloco compartilhado, que o pdf-parse le inteiro ("bad XRef entry")
+      texto = (await pdfParse(new Uint8Array(buffer))).text;
     } else if (ext === ".docx") {
       texto = (await mammoth.extractRawText({ buffer })).value;
     } else {
