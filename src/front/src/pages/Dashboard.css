@@ -22,3 +22,13 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .result { padding-top: clamp(16px, 3vw, 40px); }
+
+.dash { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: start; }
+.dash .dropzone { min-height: 380px; padding: 28px; }
+.dash-side { display: grid; gap: 16px; }
+.criterios h2 { font-size: 1.125rem; margin-bottom: 14px; }
+.criterios dl { display: grid; gap: 12px; }
+.criterios dt { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
+.criterios dt span { color: var(--accent-text); font-size: .875rem; }
+.criterios dd { color: var(--muted); font-size: .9375rem; line-height: 1.45; }
+@media (max-width: 900px) { .dash { grid-template-columns: 1fr; } .dash .dropzone { min-height: 300px; } }

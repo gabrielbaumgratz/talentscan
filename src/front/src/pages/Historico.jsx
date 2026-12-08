@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { FileText, CalendarDays, ChevronDown, ScanSearch, LogIn } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Report from "../components/Report";
 import { Reveal } from "../components/ui";
@@ -82,7 +82,7 @@ function Historico() {
             <div className="panel hist-empty">
               <h2>Nenhuma análise ainda</h2>
               <p>Envie um currículo e ele aparece aqui com a nota e as sugestões.</p>
-              <Link to="/dashboard" className="btn btn-accent"><ScanSearch size={18} aria-hidden="true" />Analisar um currículo</Link>
+              <Link to="/dashboard" className="btn btn-accent">Analisar um currículo</Link>
             </div>
           )}
 
@@ -116,9 +116,8 @@ function Historico() {
                         aria-expanded={open}
                         onClick={() => setAberto(open ? null : item._id)}
                       >
-                        <span className="icon-chip"><FileText size={20} aria-hidden="true" /></span>
                         <span className="hist-name">{item.nomeArquivo}</span>
-                        <span className="hist-date"><CalendarDays size={14} aria-hidden="true" />{formatarData(item.data)}</span>
+                        <span className="hist-date">{formatarData(item.data)}</span>
                         <strong className={`hist-score ${nota >= 75 ? "alta" : nota < 50 ? "baixa" : ""}`}>{nota}</strong>
                         <ChevronDown size={18} className="hist-chev" aria-hidden="true" />
                       </button>

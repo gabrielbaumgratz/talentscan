@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Lightbulb, CheckCircle2, AlertTriangle, Code2, Wrench, HeartHandshake, ListChecks, ClipboardList, Sparkles, ClipboardPaste, ScanSearch, GitCompareArrows, Award, LogIn, Layers, Star } from "lucide-react";
 import ScoreRing from "../components/ScoreRing";
 import Swal from "sweetalert2";
 import Navbar from "../components/Navbar";
@@ -36,10 +35,10 @@ const areas = [
 const niveis = ["Estágio", "Júnior", "Pleno", "Sênior"];
 
 // Cartao de lista: chips para tecnologias/skills, texto corrido quando "plain"
-function Lista({ titulo, itens, tipo, icon: Icon = Layers, plain }) {
+function Lista({ titulo, itens, tipo, plain }) {
   return (
     <section className={`cc-card ${tipo || ""} ${plain ? "plain" : ""}`}>
-      <h3><span className="rep-ico"><Icon size={16} aria-hidden="true" /></span>{titulo}</h3>
+      <h3>{titulo}</h3>
       {itens?.length ? (
         <ul>{itens.map((item, i) => <li key={`${item}-${i}`}>{item}</li>)}</ul>
       ) : (
@@ -199,7 +198,7 @@ function ClassificacaoCompatibilidade() {
                     onChange={(e) => { setArquivo(e.target.files[0] || null); setCurriculoId(""); }} />
                 </Campo>
                 <button type="button" className="btn" onClick={handleClassificar} disabled={loadingClassificacao}>
-                  <ScanSearch size={18} aria-hidden="true" />{loadingClassificacao ? "Classificando…" : "Classificar"}
+                  {loadingClassificacao ? "Classificando…" : "Classificar"}
                 </button>
               </div>
 
@@ -230,12 +229,12 @@ function ClassificacaoCompatibilidade() {
                 </div>
               </div>
               <div className="cc-grid">
-                <Lista titulo="Tecnologias" itens={classificacao.tecnologiasPrincipais} icon={Code2} />
-                <Lista titulo="Hard skills" itens={classificacao.hardSkills} icon={Wrench} />
-                <Lista titulo="Soft skills" itens={classificacao.softSkills} icon={HeartHandshake} />
-                <Lista titulo="Pontos fortes" itens={classificacao.pontosFortes} tipo="good" icon={CheckCircle2} plain />
-                <Lista titulo="Pontos fracos" itens={classificacao.pontosFracos} tipo="bad" icon={AlertTriangle} plain />
-                <Lista titulo="Sugestões" itens={classificacao.sugestoesMelhoria} icon={Lightbulb} plain />
+                <Lista titulo="Tecnologias" itens={classificacao.tecnologiasPrincipais} />
+                <Lista titulo="Hard skills" itens={classificacao.hardSkills} />
+                <Lista titulo="Soft skills" itens={classificacao.softSkills} />
+                <Lista titulo="Pontos fortes" itens={classificacao.pontosFortes} tipo="good" plain />
+                <Lista titulo="Pontos fracos" itens={classificacao.pontosFracos} tipo="bad" plain />
+                <Lista titulo="Sugestões" itens={classificacao.sugestoesMelhoria} plain />
               </div>
             </section>
           )}
@@ -244,8 +243,8 @@ function ClassificacaoCompatibilidade() {
             <h2 id="s2"><span className="step-badge">2</span>Escolher a vaga</h2>
 
             <div className="cc-tabs" role="group" aria-label="Origem da vaga">
-              <button type="button" aria-pressed={modoVaga === "gerada"} onClick={() => setModoVaga("gerada")}><Sparkles size={16} aria-hidden="true" />Gerar com IA</button>
-              <button type="button" aria-pressed={modoVaga === "personalizada"} onClick={() => setModoVaga("personalizada")}><ClipboardPaste size={16} aria-hidden="true" />Colar uma vaga real</button>
+              <button type="button" aria-pressed={modoVaga === "gerada"} onClick={() => setModoVaga("gerada")}>Gerar com IA</button>
+              <button type="button" aria-pressed={modoVaga === "personalizada"} onClick={() => setModoVaga("personalizada")}>Colar uma vaga real</button>
             </div>
 
             {modoVaga === "gerada" ? (
@@ -284,16 +283,16 @@ function ClassificacaoCompatibilidade() {
                 <h3>{vaga.titulo}</h3>
                 <p>{vaga.descricao}</p>
                 <div className="cc-grid">
-                  <Lista titulo="Responsabilidades" itens={vaga.responsabilidades} icon={ClipboardList} plain />
-                  <Lista titulo="Requisitos obrigatórios" itens={vaga.requisitosObrigatorios} icon={ListChecks} plain />
-                  <Lista titulo="Desejáveis" itens={vaga.requisitosDesejaveis} icon={Star} plain />
-                  <Lista titulo="Tecnologias" itens={vaga.tecnologias} icon={Code2} />
+                  <Lista titulo="Responsabilidades" itens={vaga.responsabilidades} plain />
+                  <Lista titulo="Requisitos obrigatórios" itens={vaga.requisitosObrigatorios} plain />
+                  <Lista titulo="Desejáveis" itens={vaga.requisitosDesejaveis} plain />
+                  <Lista titulo="Tecnologias" itens={vaga.tecnologias} />
                 </div>
               </div>
             )}
 
             <button type="button" className="btn btn-accent cc-go" onClick={handleCompatibilidade} disabled={loadingCompatibilidade}>
-              <GitCompareArrows size={18} aria-hidden="true" />{loadingCompatibilidade ? "Comparando…" : "Comparar currículo e vaga"}
+              {loadingCompatibilidade ? "Comparando…" : "Comparar currículo e vaga"}
             </button>
           </section>
 
@@ -307,14 +306,14 @@ function ClassificacaoCompatibilidade() {
                                   </div>
               </div>
               <div className="cc-grid">
-                <Lista titulo="Bate com a vaga" itens={compatibilidade.pontosCompativeis} tipo="good" icon={CheckCircle2} plain />
-                <Lista titulo="Falta" itens={compatibilidade.pontosAusentes} tipo="bad" icon={AlertTriangle} plain />
-                <Lista titulo="Parcialmente" itens={compatibilidade.pontosParcialmenteCompativeis} icon={GitCompareArrows} plain />
+                <Lista titulo="Bate com a vaga" itens={compatibilidade.pontosCompativeis} tipo="good" plain />
+                <Lista titulo="Não aparece no currículo" itens={compatibilidade.pontosAusentes} tipo="bad" plain />
+                <Lista titulo="Parcialmente" itens={compatibilidade.pontosParcialmenteCompativeis} plain />
                 <section className="cc-card cc-wide plain">
-                  <h3><span className="rep-ico"><Award size={16} aria-hidden="true" /></span>Recomendação final</h3>
+                  <h3>Recomendação final</h3>
                   <p>{compatibilidade.recomendacaoFinal}</p>
                 </section>
-                <Lista titulo="Ajustes no currículo" itens={compatibilidade.sugestoesMelhoria} icon={Lightbulb} plain />
+                <Lista titulo="Ajustes no currículo" itens={compatibilidade.sugestoesMelhoria} plain />
               </div>
             </section>
           )}

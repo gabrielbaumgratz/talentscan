@@ -1,24 +1,37 @@
-/* Login e cadastro: formulario centralizado */
+/* Login e cadastro: painel duplo que cabe em uma tela */
 
-.auth {
-  max-width: 440px; margin: 0 auto; width: 100%;
-  padding: clamp(32px, 7vw, 88px) var(--gutter) 0;
-  display: grid; gap: 28px;
+.auth { display: grid; place-items: center; padding: 24px var(--gutter); }
+.auth-card {
+  width: 100%; max-width: 940px; display: grid; grid-template-columns: 5fr 6fr; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
 }
-.auth-title h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 2.75rem); }
-.auth-title p { margin-top: 10px; color: var(--muted); }
+.auth-side { display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 36px; background: var(--accent); color: var(--on-accent); }
+.auth-side h2 { font-size: 1.75rem; }
+.auth-sample { display: grid; gap: 10px; padding: 18px 20px; border-radius: var(--radius); background: #fffdf8; color: #1b1020; font-size: .9375rem; line-height: 1.45; }
+.auth-sample b { display: block; font-size: .8125rem; color: #6c5560; }
+.auth-score strong { font-size: 3rem; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+.auth-note { font-size: .8125rem; }
 
-.auth-form {
-  display: grid; gap: 18px; align-content: start;
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(22px, 4vw, 30px); box-shadow: var(--shadow);
-}
+.auth-main { padding: 28px 36px; align-self: center; }
+.auth-main h1 { font-size: 2rem; }
+.auth-form { display: grid; gap: 12px; margin-top: 18px; }
+.auth-form .field { gap: 4px; }
+.auth-form .field input { min-height: 44px; background: var(--bg); }
+.auth-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.auth-rule { margin-top: -4px; font-size: .8125rem; color: var(--muted); }
 .auth-form .pw { position: relative; }
-.auth-form .pw input { padding-right: 52px; }
+.auth-form .pw input { padding-right: 46px; }
 .auth-form .eye {
-  position: absolute; right: 4px; bottom: 4px; width: 40px; height: 40px;
+  position: absolute; right: 2px; bottom: 2px; width: 40px; height: 40px;
   display: grid; place-items: center; background: none; border: 0; cursor: pointer; color: var(--muted); border-radius: 10px;
 }
 .auth-form .eye:hover { background: var(--surface-2); color: var(--ink); }
 .auth-form .btn { width: 100%; margin-top: 4px; }
 .auth-alt { font-size: .9375rem; color: var(--muted); text-align: center; max-width: none; }
 .auth-alt a { font-weight: 700; }
+
+@media (max-width: 760px) {
+  .auth-card { grid-template-columns: 1fr; max-width: 460px; }
+  .auth-side { display: none; }
+  .auth-main { padding: 24px; }
+}

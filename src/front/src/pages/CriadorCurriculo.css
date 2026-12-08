@@ -10,7 +10,6 @@
 
 .form-group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px; display: grid; gap: 10px; box-shadow: var(--shadow); }
 .form-group h3 { font-size: 1.0625rem; display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
-.form-group h3 .rep-ico { width: 30px; height: 30px; }
 .form-group input, .form-group textarea, .form-group select {
   width: 100%; min-height: 44px; padding: 10px 12px; font: inherit; color: var(--ink);
   background: var(--bg); border: 1px solid var(--line-strong); border-radius: 10px; transition: border-color .2s, box-shadow .2s;
@@ -26,7 +25,8 @@
   font: inherit; font-weight: 700; font-size: .875rem; min-height: 38px; padding: 0 14px; cursor: pointer;
   border: 1px solid transparent; border-radius: 10px; transition: transform .15s var(--ease), background-color .2s;
 }
-.btn-ai { background: var(--mint-soft); color: var(--mint); border-color: color-mix(in srgb, var(--mint) 35%, transparent); }
+.btn-ai { background: transparent; color: var(--ink); border-color: var(--line-strong); justify-self: start; }
+.btn-ai:hover { background: var(--surface-2); }
 .btn-add { background: var(--accent-soft); color: var(--accent-text); justify-self: start; }
 .btn-remove { background: transparent; color: var(--bad); border-color: var(--line-strong); }
 .btn-ai:hover, .btn-add:hover, .btn-remove:hover { transform: translateY(-1px); }
@@ -36,6 +36,7 @@
 
 .cv-preview-section { position: sticky; top: 84px; padding-top: clamp(24px, 4vw, 48px); }
 .cv-document { background: #fff; color: #1b1020; border-radius: 16px; padding: clamp(24px, 4vw, 48px); min-height: 640px; box-shadow: var(--shadow-lg); border-top: 6px solid #ff5b2e; }
+.cv-header { text-align: center; }
 .cv-name { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); letter-spacing: -0.04em; }
 .cv-contact { margin-top: 8px; color: #6c5560; font-size: .9375rem; }
 .cv-body { margin-top: 28px; display: grid; gap: 24px; }

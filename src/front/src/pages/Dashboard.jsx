@@ -1,12 +1,21 @@
 import { useState, useRef } from "react";
-import { UploadCloud, FileText, ScanSearch, Loader2 } from "lucide-react";
+import { UploadCloud, FileText, Loader2 } from "lucide-react";
 import Swal from "sweetalert2";
 import Navbar from "../components/Navbar";
 import Report from "../components/Report";
+import Recentes from "../components/Recentes";
 import { apiFetch, readJson } from "../services/http";
 import { alertTheme } from "../lib";
 import { Words } from "../components/ui";
 import "./Dashboard.css";
+
+// Pesos iguais aos pedidos a IA em services/iaService.js
+const criterios = [
+  ["Experiência", 35, "O que você fez, com qual ferramenta e com que resultado."],
+  ["Clareza", 25, "Objetivo fácil de achar, frases diretas e português correto."],
+  ["Palavras-chave", 20, "Competências da área citadas dentro de um contexto."],
+  ["Organização", 20, "Seções claras, datas e contatos."]
+];
 
 // Tela principal: envio do curriculo (arrastar ou escolher), analise pela IA e relatorio.
 function Dashboard() {
@@ -64,9 +73,10 @@ function Dashboard() {
           <>
             <header className="page-title">
               <Words text="Analisar currículo" />
+              <p>Envie o arquivo e receba uma nota, o que está bom e o que corrigir.</p>
             </header>
 
-            <div className="page-body">
+            <div className="page-body dash">
               <div
                 className={`dropzone ${dragActive ? "dragging" : ""}`}
                 onDragOver={(e) => { e.preventDefault(); setDragActive(true); }}
@@ -82,13 +92,28 @@ function Dashboard() {
 
                 <div className="drop-actions">
                   <button type="button" className="btn btn-quiet" onClick={() => inputRef.current.click()}>
-                    <UploadCloud size={18} aria-hidden="true" />{file ? "Trocar arquivo" : "Escolher arquivo"}
+                    {file ? "Trocar arquivo" : "Escolher arquivo"}
                   </button>
                   <button type="button" className="btn btn-accent" onClick={handleUpload} disabled={!file}>
-                    <ScanSearch size={18} aria-hidden="true" />Analisar
+                    Analisar
                   </button>
                 </div>
               </div>
+
+              <aside className="dash-side">
+                <section className="panel criterios" aria-labelledby="crit-h">
+                  <h2 id="crit-h">Como a nota é calculada</h2>
+                  <dl>
+                    {criterios.map(([nome, pontos, texto]) => (
+                      <div key={nome}>
+                        <dt>{nome} <span>{pontos} pontos</span></dt>
+                        <dd>{texto}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+                <Recentes />
+              </aside>
             </div>
           </>
         )}

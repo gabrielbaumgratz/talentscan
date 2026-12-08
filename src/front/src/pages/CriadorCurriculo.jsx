@@ -1,6 +1,5 @@
 import { useState } from "react";
 import Swal from "sweetalert2";
-import { UserRound, FileText, Briefcase, GraduationCap, Wrench, Languages, Sparkles, Plus, Trash2, Printer } from "lucide-react";
 import Navbar from "../components/Navbar";
 import { aprimorarTextoComIA } from "../services/cvService";
 import { alertTheme } from "../lib";
@@ -68,7 +67,7 @@ function CriadorCurriculo() {
           <p>Preencha ao lado e veja o documento se montar.</p>
 
           <section className="form-group">
-            <h3><span className="rep-ico"><UserRound size={16} aria-hidden="true" /></span>Dados Pessoais</h3>
+            <h3>Dados Pessoais</h3>
             <input type="text" name="nome" placeholder="Nome completo" aria-label="Nome completo" value={cvData.pessoais.nome} onChange={handlePessoaisChange} />
             <input type="email" name="email" placeholder="Email" aria-label="Email" value={cvData.pessoais.email} onChange={handlePessoaisChange} />
             <input type="text" name="telefone" placeholder="Telefone" value={cvData.pessoais.telefone} onChange={handlePessoaisChange} />
@@ -76,7 +75,7 @@ function CriadorCurriculo() {
           </section>
 
           <section className="form-group">
-            <h3><span className="rep-ico"><FileText size={16} aria-hidden="true" /></span>Resumo Profissional</h3>
+            <h3>Resumo Profissional</h3>
             <textarea
               placeholder="Fale um pouco sobre você…"
               value={cvData.resumo}
@@ -84,12 +83,12 @@ function CriadorCurriculo() {
               rows="4"
             />
             <button type="button" className="btn-ai" onClick={() => aprimorarTexto(cvData.resumo, "Resumo Profissional", (novoTexto) => setCvData({ ...cvData, resumo: novoTexto }))}>
-              <Sparkles size={14} aria-hidden="true" />Aprimorar com IA
+              Aprimorar com IA
             </button>
           </section>
 
           <section className="form-group">
-            <h3><span className="rep-ico"><Briefcase size={16} aria-hidden="true" /></span>Experiência Profissional</h3>
+            <h3>Experiência Profissional</h3>
             {cvData.experiencias.map((exp, index) => (
               <div key={index} className="dynamic-entry">
                 <input type="text" placeholder="Cargo" value={exp.cargo} onChange={(e) => update("experiencias", index, "cargo", e.target.value)} />
@@ -98,17 +97,17 @@ function CriadorCurriculo() {
                 <textarea placeholder="Descrição" value={exp.descricao} onChange={(e) => update("experiencias", index, "descricao", e.target.value)} rows="3" />
                 <div className="entry-actions">
                   <button type="button" className="btn-ai" onClick={() => aprimorarTexto(exp.descricao, "Cargo: " + exp.cargo, (novoTexto) => update("experiencias", index, "descricao", novoTexto))}>
-                    Aprimorar Descrição
+                    Aprimorar com IA
                   </button>
                   <button type="button" className="btn-remove" onClick={() => remove("experiencias", index)}>Remover</button>
                 </div>
               </div>
             ))}
-            <button type="button" className="btn-add" onClick={() => add("experiencias", { cargo: "", empresa: "", periodo: "", descricao: "" })}><Plus size={14} aria-hidden="true" />Experiência</button>
+            <button type="button" className="btn-add" onClick={() => add("experiencias", { cargo: "", empresa: "", periodo: "", descricao: "" })}>Adicionar experiência</button>
           </section>
 
           <section className="form-group">
-            <h3><span className="rep-ico"><GraduationCap size={16} aria-hidden="true" /></span>Formação</h3>
+            <h3>Formação</h3>
             {cvData.formacao.map((form, index) => (
               <div key={index} className="dynamic-entry">
                 <input type="text" placeholder="Curso" value={form.curso} onChange={(e) => update("formacao", index, "curso", e.target.value)} />
@@ -117,11 +116,11 @@ function CriadorCurriculo() {
                 <button type="button" className="btn-remove" onClick={() => remove("formacao", index)}>Remover</button>
               </div>
             ))}
-            <button type="button" className="btn-add" onClick={() => add("formacao", { curso: "", instituicao: "", periodo: "" })}><Plus size={14} aria-hidden="true" />Formação</button>
+            <button type="button" className="btn-add" onClick={() => add("formacao", { curso: "", instituicao: "", periodo: "" })}>Adicionar formação</button>
           </section>
 
           <section className="form-group">
-            <h3><span className="rep-ico"><Wrench size={16} aria-hidden="true" /></span>Habilidades</h3>
+            <h3>Habilidades</h3>
             {cvData.habilidades.map((hab, index) => (
               <div key={index} className="dynamic-entry row">
                 <input type="text" placeholder="Habilidade" value={hab.nome} onChange={(e) => update("habilidades", index, "nome", e.target.value)} />
@@ -133,11 +132,11 @@ function CriadorCurriculo() {
                 <button type="button" className="btn-remove" onClick={() => remove("habilidades", index)}>Remover</button>
               </div>
             ))}
-            <button type="button" className="btn-add" onClick={() => add("habilidades", { nome: "", nivel: "Básico" })}><Plus size={14} aria-hidden="true" />Habilidade</button>
+            <button type="button" className="btn-add" onClick={() => add("habilidades", { nome: "", nivel: "Básico" })}>Adicionar habilidade</button>
           </section>
 
           <section className="form-group">
-            <h3><span className="rep-ico"><Languages size={16} aria-hidden="true" /></span>Idiomas</h3>
+            <h3>Idiomas</h3>
             {cvData.idiomas.map((idioma, index) => (
               <div key={index} className="dynamic-entry row">
                 <input type="text" placeholder="Idioma" value={idioma.idioma} onChange={(e) => update("idiomas", index, "idioma", e.target.value)} />
@@ -152,10 +151,10 @@ function CriadorCurriculo() {
                 <button type="button" className="btn-remove" onClick={() => remove("idiomas", index)}>Remover</button>
               </div>
             ))}
-            <button type="button" className="btn-add" onClick={() => add("idiomas", { idioma: "", nivel: "A1" })}><Plus size={14} aria-hidden="true" />Idioma</button>
+            <button type="button" className="btn-add" onClick={() => add("idiomas", { idioma: "", nivel: "A1" })}>Adicionar idioma</button>
           </section>
 
-          <button type="button" className="btn btn-accent btn-print" onClick={imprimir}><Printer size={18} aria-hidden="true" />Imprimir / Salvar PDF</button>
+          <button type="button" className="btn btn-accent btn-print" onClick={imprimir}>Imprimir / Salvar PDF</button>
         </div>
 
         <div className="cv-preview-section">

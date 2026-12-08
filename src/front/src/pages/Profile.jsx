@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
-import { UserRound, Mail, Phone, Pencil, KeyRound, LogOut, ShieldCheck } from "lucide-react";
 import Navbar from "../components/Navbar";
+import Recentes from "../components/Recentes";
 import { getUserProfile, updateUserPassword, updateUserProfile } from "../services/authService";
 import { getUser, alertTheme, clearSession } from "../lib";
 import { Words } from "../components/ui";
@@ -143,26 +143,25 @@ function Profile() {
       <main>
         <header className="page-title">
           <Words text="Perfil" />
+          <p>Seus dados de acesso e o que você já analisou.</p>
         </header>
 
         <div className="page-body profile-grid">
           <section className="panel" aria-labelledby="dados-h">
-            <h2 id="dados-h"><UserRound size={20} aria-hidden="true" />Seus dados</h2>
+            <h2 id="dados-h">Seus dados</h2>
             <dl>
-              <div><span className="icon-chip"><UserRound size={18} aria-hidden="true" /></span><span><dt>Nome</dt><dd>{user.name}</dd></span></div>
-              <div><span className="icon-chip mint"><Mail size={18} aria-hidden="true" /></span><span><dt>Email</dt><dd>{user.email}</dd></span></div>
-              <div><span className="icon-chip warn"><Phone size={18} aria-hidden="true" /></span><span><dt>Telefone</dt><dd>{user.phone || "Não informado"}</dd></span></div>
+              <div><dt>Nome</dt><dd>{user.name}</dd></div>
+              <div><dt>Email</dt><dd>{user.email}</dd></div>
+              <div><dt>Telefone</dt><dd>{user.phone || "Não informado"}</dd></div>
             </dl>
-            <button type="button" className="btn" onClick={() => openProfileEditor("name")}><Pencil size={16} aria-hidden="true" />Editar dados</button>
-          </section>
-
-          <section className="panel" aria-labelledby="conta-h">
-            <h2 id="conta-h"><ShieldCheck size={20} aria-hidden="true" />Conta</h2>
             <div className="profile-actions">
-              <button type="button" className="btn btn-quiet" onClick={handlePasswordUpdate}><KeyRound size={16} aria-hidden="true" />Alterar senha</button>
-              <button type="button" className="btn btn-quiet" onClick={handleLogout}><LogOut size={16} aria-hidden="true" />Sair da conta</button>
+              <button type="button" className="btn" onClick={() => openProfileEditor("name")}>Editar dados</button>
+              <button type="button" className="btn btn-quiet" onClick={handlePasswordUpdate}>Alterar senha</button>
+              <button type="button" className="btn btn-quiet" onClick={handleLogout}>Sair da conta</button>
             </div>
           </section>
+
+          <Recentes />
         </div>
       </main>
 

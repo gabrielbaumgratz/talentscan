@@ -32,13 +32,26 @@ export function getUser() {
 const cssVar = (name, fallback) =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 
+// Sessao pela metade (usuario sem token) ou token vencido deixa o menu "logado" e toda tela cai no login.
+export function limparSessaoInvalida() {
+  const token = getToken();
+  let vencido = false;
+  try {
+    const { exp } = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    vencido = Boolean(exp) && exp * 1000 < Date.now();
+  } catch {
+    vencido = Boolean(token);
+  }
+  if (vencido || Boolean(getUser()) !== Boolean(token)) clearSession();
+}
+
 // Opções do SweetAlert2 acompanhando o tema atual (claro/escuro)
 export function alertTheme(extra = {}) {
   return {
-    background: cssVar("--surface", "#0f1722"),
-    color: cssVar("--ink", "#eaf1f6"),
-    confirmButtonColor: cssVar("--accent", "#a1ffcb"),
-    cancelButtonColor: cssVar("--surface-2", "#172230"),
+    background: cssVar("--surface", "#fffdf8"),
+    color: cssVar("--ink", "#1b1020"),
+    confirmButtonColor: cssVar("--accent", "#ff5b2e"),
+    cancelButtonColor: cssVar("--surface-2", "#ffe8c2"),
     ...extra
   };
 }
